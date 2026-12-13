@@ -52,55 +52,35 @@ h1{margin:0; font-size:clamp(36px,7vw,56px); line-height:1.05; letter-spacing:-.
 .ico{width:68px; height:68px; border-radius:16px; font-size:28px; box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .ava img,.ico img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 
-.repo{
-  margin-top:16px; padding:22px 24px; border-radius:22px;
-  background:var(--panel); border:1px solid var(--edge);
-}
-.lbl{font:600 13px/1 ui-monospace,Consolas,monospace; letter-spacing:.06em; color:var(--muted)}
-.repo code{
-  display:block; margin:12px 0 18px; padding:11px 14px; border-radius:12px;
-  background:rgba(0,0,0,.28); font:14px ui-monospace,Consolas,monospace; color:var(--ver); word-break:break-all;
-}
-.btns{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
 .btn{
   padding:15px 12px; border-radius:99px; text-align:center; font-weight:700;
   color:#fff; text-decoration:none;
   background:linear-gradient(#37497a,#2a3858); box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
   transition:transform .15s, filter .15s;
 }
-.btn.c{background:linear-gradient(#2956b8,#1d3d8c)}
 .btn.s{background:linear-gradient(#4a82ff,#2a5de0)}
 .btn:hover,.btn:focus-visible{filter:brightness(1.15); transform:translateY(-1px); outline:0}
-.btn:focus-visible,.pkg:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ver)}
+.btn:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ver)}
 
 h2{margin:46px 0 16px; font-size:26px; letter-spacing:-.01em}
-.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
-.pkg{
-  display:flex; align-items:center; gap:18px; padding:18px; border-radius:22px;
-  background:var(--card); border:1px solid var(--edge);
-  color:inherit; text-decoration:none; transition:background .15s, transform .15s, box-shadow .15s;
-}
-.pkg:hover,.pkg:focus-visible{background:var(--card-h); transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,0,0,.35); outline:0}
-.pkg b{display:block; font-size:19px}
-.pkg span{display:block; font-size:14px; color:var(--muted)}
-.pkg .ico{display:grid; font-size:28px; color:#fff}
-.pkg em{
-  display:inline-block; margin-right:4px; padding:0 8px; border-radius:99px;
-  background:rgba(122,168,255,.14); font:600 12px/20px ui-monospace,Consolas,monospace; font-style:normal; color:var(--ver);
-}
 .contacts{display:flex; flex-wrap:wrap; gap:12px}
 .contacts .btn{padding:14px 32px}
 footer{margin-top:52px; color:var(--muted); font-size:14px}
+
+.bio{padding:22px 24px; border-radius:22px; background:var(--card); border:1px solid var(--edge)}
+.bio p{margin:0 0 16px; font-size:17px; line-height:1.6}
+.tags{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+.tags li{padding:4px 12px; border-radius:99px; background:rgba(122,168,255,.14); color:var(--ver); font:600 13px/20px ui-monospace,Consolas,monospace}
+
 @media (max-width:700px){
-  .grid,.btns{grid-template-columns:1fr}
-  .hero{padding:26px 22px}
+    .hero{padding:26px 22px}
   .ava{width:84px; height:84px; border-radius:22px; font-size:34px}
   .hero p{font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){.pkg,.btn{transition:none}.pkg:hover,.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
 /* Пиксельный шрифт в стиле Minecraft. Если положишь свой файл в font/minecraft.woff2, он подхватится первым */
 @font-face{font-family:"MC"; src:url("font/minecraft.woff2") format("woff2"),url("font/minecraft.ttf") format("truetype"); font-display:swap}
-h1,h2,.hero p,.pkg b,.top,.lbl,.btn{font-family:"MC","Pixelify Sans","Press Start 2P",monospace}
+h1,h2,.hero p,.top,.btn{font-family:"MC","Pixelify Sans","Press Start 2P",monospace}
 h1,h2{font-weight:700; letter-spacing:0}
 .hero p{letter-spacing:.01em}
 .btn{font-weight:700}
@@ -118,37 +98,24 @@ h1,h2{font-weight:700; letter-spacing:0}
     <span class="ava" style="--c1:#7a9ae0;--c2:#2d4a8a"><img src="icon/avatar.png" alt="" onerror="this.remove()">K</span>
   </section>
 
-  <section class="repo">
-    <div class="lbl">Repository URL</div>
-    <code id="url"></code>
-    <div class="btns">
-      <a class="btn c" id="cydia" href="#">Add to Cydia</a>
-      <a class="btn s" id="sileo" href="#">Add to Sileo</a>
-      <a class="btn" id="zebra" href="#">Add to Zebra</a>
-    </div>
+  <h2>Bio</h2>
+  <section class="bio">
+    <p>Привет! Я Kris_dev, вайбкодер. Пишу код вместе с Claude и делаю разные штуки для души.</p>
+    <ul class="tags">
+      <li>вайбкодинг</li>
+      <li>Claude</li>
+      <li>iOS 6</li>
+    </ul>
   </section>
-
-  <h2>Packages</h2>
-  <div class="grid">
-    <a class="pkg" href="https://github.com/krisdev412/Kumo"><span class="ico" style="--c1:#ff7a96;--c2:#c93a5a"><img src="icon/kumo.png" alt="" onerror="this.remove()">K</span><div><b>Kumo</b><span><em>1.0-stable</em> iPhone на iOS 6 (armv7) weather</span></div></a>
-    <a class="pkg" href="https://github.com/krisdev412/OulGram-Windows-Linux"><span class="ico" style="--c1:#3a4a6e;--c2:#18203a"><img src="icon/oulgram.png" alt="" onerror="this.remove()">O</span><div><b>OulGram</b><span>Telegram в терминале</span></div></a>
-  </div>
 
   <h2>Контакты</h2>
   <div class="contacts">
     <a class="btn s" href="https://github.com/krisdev412">GitHub</a>
     <a class="btn" href="https://t.me/b3alk">Telegram</a>
+    <a class="btn" href="https://www.tiktok.com/@tenxno6" target="_blank" rel="noopener">TikTok</a>
   </div>
 
   <footer>© Kris_dev</footer>
 </main>
-<script>
-// Впиши адрес своего репозитория: кнопки Cydia, Sileo и Zebra соберутся сами
-var REPO = "soon";
-document.getElementById("url").textContent = REPO;
-document.getElementById("cydia").href = "cydia://url/https://cydia.saurik.com/api/share#?source=" + REPO;
-document.getElementById("sileo").href = "sileo://source/" + REPO;
-document.getElementById("zebra").href = "zbra://sources/add/" + REPO;
-</script>
 </body>
 </html>
